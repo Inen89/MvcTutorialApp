@@ -1,0 +1,45 @@
+﻿@model MvcTutorialApp.Models.ContactPageViewModel
+<div>
+<h1 class="text-center my-4 mb-5">Kontakt</h1>
+
+
+<form asp-action="Contact" method="post" class=" mb-4 py-5 px-4 bg-dark-subtle rounded-4">
+    <div class="mb-3 row">
+        <label class="col-sm-1">Imię</label>
+        <input class="col-sm-3 bg-primary-subtle" type="text" name="Form.Name" value="@Model.Form?.Name" class="bg-primary-subtle"/>
+    </div>
+    <div class="mb-3 row">
+        <label class="col-sm-1">Email</label>
+        <input class="col-sm-3 bg-primary-subtle"  type="email" name="Form.Email" value="@Model.Form?.Email" class="bg-primary-subtle" />
+    </div>
+    <button type="submit" class="mt-4 mb-2 btn btn-primary">Wyślij</button>
+
+
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <span class="d-inline-block  alert alert-success">@ViewBag.Message</span>
+}
+
+<hr class="my-4 p-2"/>
+
+<ul class="list-group">
+@for (int i = 0; i < Model.Contacts.Count; i++)
+{
+    <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <span>
+            @Model.Contacts[i].Name - @Model.Contacts[i].Email
+        </span>
+
+        <form asp-action="DeleteContact" method="post" class="mb-0">
+            <input type="hidden" name="index" value="@i" />
+            <button type="submit" class="btn btn-sm btn-danger">
+                Usuń
+            </button>
+        </form>
+    </li>
+}
+</ul>
+</div>
+
